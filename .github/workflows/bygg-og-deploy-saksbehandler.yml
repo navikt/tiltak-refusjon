@@ -72,7 +72,7 @@ jobs:
       - name: Sjekk ut kode
         uses: actions/checkout@v7
       - name: Deploy til dev-gcp
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/saksbehandler/nais-dev-gcp.yml
@@ -89,7 +89,7 @@ jobs:
       - name: Sjekk ut kode
         uses: actions/checkout@v7
       - name: Deploy til dev-gcp
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/saksbehandler/nais-dev-gcp-labs.yml
@@ -107,7 +107,7 @@ jobs:
       - name: Sjekk ut kode
         uses: actions/checkout@v7
       - name: Deploy til prod-gcp
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           CLUSTER: prod-gcp
           RESOURCE: .nais/saksbehandler/nais-prod-gcp.yml

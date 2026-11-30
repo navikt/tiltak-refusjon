@@ -61,7 +61,7 @@ jobs:
       - name: Sjekk ut kode
         uses: actions/checkout@v7
       - name: Deploy til dev-gcp
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/arbeidsgiver/nais-dev-gcp-storybook.yml
