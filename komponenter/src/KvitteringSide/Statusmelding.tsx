@@ -1,5 +1,5 @@
 import { FunctionComponent } from 'react';
-import { Alert, BodyShort } from '@navikt/ds-react';
+import { BodyShort, LocalAlert } from '@navikt/ds-react';
 import { RefusjonStatus } from '~/types/status';
 import { formaterDato, NORSK_DATO_FORMAT } from '~/utils/datoUtils';
 
@@ -11,10 +11,15 @@ const Statusmelding: FunctionComponent<{
     switch (status) {
         case RefusjonStatus.UTBETALING_FEILET:
             return (
-                <Alert variant="warning" size="small">
-                    Vi har problemer med utbetalingen. Sjekk at KID og kontonummeret er korrekt. Ta kontakt med veileder
-                    for å få hjelp.
-                </Alert>
+                <LocalAlert status="error">
+                    <LocalAlert.Header>
+                        <LocalAlert.Title>Utbetaling feilet</LocalAlert.Title>
+                    </LocalAlert.Header>
+                    <LocalAlert.Content>
+                        Vi har problemer med utbetalingen. Sjekk at KID og kontonummeret er korrekt. Ta kontakt med
+                        veileder for å få hjelp.
+                    </LocalAlert.Content>
+                </LocalAlert>
             );
         case RefusjonStatus.UTBETALT:
             if (sendtTidspunkt) {

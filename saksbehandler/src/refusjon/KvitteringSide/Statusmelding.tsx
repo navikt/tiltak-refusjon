@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react';
-import { Alert, BodyShort } from '@navikt/ds-react';
+import { BodyShort, LocalAlert } from '@navikt/ds-react';
 import { RefusjonStatus } from '~/types/status';
 
 interface Props {
@@ -10,10 +10,15 @@ const Statusmelding: FunctionComponent<Props> = (props) => {
     switch (props.status) {
         case RefusjonStatus.UTBETALING_FEILET:
             return (
-                <Alert variant="warning" size="small">
-                    Vi har problemer med utbetalingen. Arbeidgiver har fått beskjed om å ta kontakt med veileder. Meld
-                    inn problemet som porten-sak. Noter refusjonsnummer.
-                </Alert>
+                <LocalAlert status="error">
+                    <LocalAlert.Header>
+                        <LocalAlert.Title>Utbetaling feilet</LocalAlert.Title>
+                    </LocalAlert.Header>
+                    <LocalAlert.Content>
+                        Vi har problemer med utbetalingen. Arbeidgiver har fått beskjed om å ta kontakt med veileder.
+                        Meld inn problemet som porten-sak. Noter refusjonsnummer.
+                    </LocalAlert.Content>
+                </LocalAlert>
             );
         case RefusjonStatus.UTBETALT:
             return (

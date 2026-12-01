@@ -24,7 +24,7 @@ const StatusFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, option
         { value: RefusjonStatus.SENDT_KRAV, label: 'Sendt Krav' },
         { value: RefusjonStatus.UTBETALT, label: 'Utbetalt' },
         { value: RefusjonStatus.UTGÅTT, label: 'Frist utgått' },
-        { value: RefusjonStatus.UTBETALING_FEILET, label: 'Utbetaling feilet', hidden: options.erArbeidsgiver },
+        { value: RefusjonStatus.UTBETALING_FEILET, label: 'Utbetaling feilet' },
         {
             value: RefusjonStatus.KORRIGERT,
             label: 'Korrigert',

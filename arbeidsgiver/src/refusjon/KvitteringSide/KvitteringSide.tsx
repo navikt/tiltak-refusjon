@@ -1,4 +1,4 @@
-import { Heading, Tag } from '@navikt/ds-react';
+import { Heading, HStack, Tag } from '@navikt/ds-react';
 import { ReactElement } from 'react';
 
 import Boks from '~/Boks';
@@ -61,11 +61,11 @@ const KvitteringSide = (props: Props) => {
                     {etikettForRefusjonStatus(refusjon)}
                 </div>
                 <VerticalSpacer rem={1} />
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '5rem' }}>
-                    <Statusmelding status={refusjon.status} sendtTidspunkt={refusjon.godkjentAvArbeidsgiver} />
+                <HStack justify="end">
                     <LagreSomPdfKnapp avtaleId={refusjon.id} />
-                </div>
-
+                </HStack>
+                <VerticalSpacer rem={1} />
+                <Statusmelding status={refusjon.status} sendtTidspunkt={refusjon.godkjentAvArbeidsgiver} />
                 <VerticalSpacer rem={2} />
                 <InformasjonFraAvtalen refusjon={refusjon} aktsomhet={aktsomhet} />
                 <VerticalSpacer rem={2} />
