@@ -68,7 +68,7 @@ const Landingsside: FunctionComponent = () => {
                         for å få tilgang til løsningen:
                     </li>
                     <div style={{ marginLeft: '2rem' }}>
-                        <li>lønn og personalmedarbeider</li>
+                        <li>lønn med personopplysninger av særlig kategori</li>
                         <li>regnskapsfører lønn</li>
                         <li>regnskapsfører med signeringsrettighet</li>
                     </div>
