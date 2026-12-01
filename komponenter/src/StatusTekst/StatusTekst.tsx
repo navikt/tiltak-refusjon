@@ -41,13 +41,15 @@ const StatusTekst = (props: Props) => {
                 {storForbokstav(statusTekst[props.status])}
             </Tag>
         );
-    } else if (
-        props.status === RefusjonStatus.UTGÅTT ||
-        props.status === RefusjonStatus.UTBETALING_FEILET ||
-        props.status === RefusjonStatus.ANNULLERT
-    ) {
+    } else if (props.status === RefusjonStatus.UTGÅTT || props.status === RefusjonStatus.ANNULLERT) {
         return (
             <Tag variant="warning" size="small">
+                {storForbokstav(statusTekst[props.status])}
+            </Tag>
+        );
+    } else if (props.status === RefusjonStatus.UTBETALING_FEILET) {
+        return (
+            <Tag variant="error" size="small">
                 {storForbokstav(statusTekst[props.status])}
             </Tag>
         );
