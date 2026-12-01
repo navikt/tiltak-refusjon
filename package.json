@@ -1,30 +1,38 @@
 {
     "name": "tiltak-refusjon",
     "version": "1.0.0",
-    "packageManager": "pnpm@11.0.6+sha512.97f906e1da2bedac3df83cadae04b4753a130092dd49d55cd36825ad3e623e9df3f97754f8f259e699172a360fac569acf2f908e7732bdae3eddb2dcf7e121fd",
+    "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1",
     "engines": {
-        "node": ">=24",
+        "node": ">=26",
         "npm": "please-use-pnpm",
         "yarn": "please-use-pnpm",
-        "pnpm": ">=11"
+        "pnpm": ">=12"
     },
     "scripts": {
         "preinstall": "npx only-allow pnpm",
-        "clean": "find . -name 'node_modules' -prune -exec rm -rf {} + && find . -name 'dist' -not -path '*/.git/*' -prune -exec rm -rf {} +",
+        "clean": "rm -rf node_modules arbeidsgiver/node_modules saksbehandler/node_modules komponenter/node_modules arbeidsgiver/server/node_modules saksbehandler/server/node_modules arbeidsgiver/dist saksbehandler/dist arbeidsgiver/server/dist saksbehandler/server/dist arbeidsgiver/storybook-static saksbehandler/storybook-static",
         "lint": "eslint --max-warnings=0",
         "lint:fix": "eslint --max-warnings=0 --fix",
         "prettier": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md}\"",
         "prettier:fix": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
         "prepare": "husky",
+        "install:all": "pnpm install --frozen-lockfile && pnpm install --frozen-lockfile --dir arbeidsgiver/server && pnpm install --frozen-lockfile --dir saksbehandler/server",
+        "typecheck": "pnpm -r exec tsc && pnpm --dir arbeidsgiver/server exec tsc && pnpm --dir saksbehandler/server exec tsc",
+        "test": "pnpm -r run test",
+        "build": "pnpm -r run build && pnpm --dir arbeidsgiver/server run build && pnpm --dir saksbehandler/server run build",
+        "check": "pnpm run lint && pnpm run prettier && pnpm run test && pnpm run build",
+        "verify": "pnpm clean && pnpm run install:all && pnpm run check",
         "start:arbeidsgiver": "pnpm --filter tiltak-refusjon-arbeidsgiver dev",
-        "start:saksbehandler": "pnpm --filter tiltak-refusjon-saksbehandler dev"
+        "start:saksbehandler": "pnpm --filter tiltak-refusjon-saksbehandler dev",
+        "storybook:arbeidsgiver": "pnpm --filter tiltak-refusjon-arbeidsgiver storybook",
+        "storybook:saksbehandler": "pnpm --filter tiltak-refusjon-saksbehandler storybook"
     },
     "devDependencies": {
-        "@eslint/js": "^9.39.4",
-        "eslint": "^9.39.4",
+        "@eslint/js": "^9.39.5",
+        "eslint": "^9.39.5",
         "eslint-plugin-storybook": "9.1.15",
         "husky": "^9.1.7",
-        "prettier": "^3.8.3",
-        "typescript-eslint": "^8.59.1"
+        "prettier": "^3.9.10",
+        "typescript-eslint": "^8.72.1"
     }
 }

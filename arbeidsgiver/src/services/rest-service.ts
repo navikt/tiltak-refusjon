@@ -1,6 +1,7 @@
 import axios, { AxiosResponse } from 'axios';
-import useSWR, { SWRConfiguration, mutate } from 'swr';
+import useSWR, { SWRConfiguration, SWRResponse, mutate } from 'swr';
 
+import { Feature, FeatureToggles } from '~/featureToggles/features';
 import {
     Aktsomhet,
     ApiError,
@@ -17,6 +18,11 @@ import {
 
 import { BrukerContextType, InnloggetBruker } from '@/bruker/BrukerContextType';
 import { BedriftvalgType } from '@/bruker/bedriftsmenyRefusjon/api/api';
+import {
+    Utgiftsberegning,
+    UtgiftsberegningRequest,
+    utgiftsberegningSchema,
+} from '@/refusjon/RefusjonSide/InkluderingstilskuddRefusjonside/utgifter';
 
 const api = axios.create({
     baseURL: '/api/arbeidsgiver',
@@ -265,3 +271,29 @@ export const hentInntekterLengerFrem = async (
 export const useRefusjonKreverAktsomhet = (refusjonId?: string) => {
     return useSWR<Aktsomhet>(refusjonId ? `/refusjon/${refusjonId}/aktsomhet` : undefined, swrConfig);
 };
+
+export const useHentFeatureToggles = (): SWRResponse<FeatureToggles, Error> => {
+    const url = `/feature?${Object.values(Feature)
+        .map((feature) => `feature=${feature}`)
+        .join('&')}`;
+    return useSWR<FeatureToggles, Error>(url, {
+        ...swrConfig,
+        suspense: false,
+        onError: () => console.error('Kunne ikke hente feature toggles'),
+    });
+};
+
+// PLACEHOLDER: gjør ikke noe nettverkskall og returnerer faste verdier.
+// Erstattes av kall mot tiltak-refusjon-api når endepunktet for utgiftsberegning finnes.
+export const placeholderBeregnUtgifter = async (request: UtgiftsberegningRequest): Promise<Utgiftsberegning> => {
+    const sum = request.utgifter.map((u) => u.beløp).reduce((a, b) => a + b, 0);
+    return utgiftsberegningSchema.parse({ sumUtgifter: sum, fratrekkOverstigendeBeløp: 0, refusjonsbeløp: sum });
+};
+
+// PLACEHOLDER: SWR-nøkkelen er antatt, og fetcheren byttes til api.post når endepunktet finnes.
+export const usePlaceholderBeregnUtgifter = (refusjonId: string, request: UtgiftsberegningRequest) =>
+    useSWR<Utgiftsberegning>(
+        [`/refusjon/${refusjonId}/beregn-utgifter`, request],
+        ([, req]: [string, UtgiftsberegningRequest]) => placeholderBeregnUtgifter(req),
+        { keepPreviousData: true, revalidateOnFocus: false }
+    );

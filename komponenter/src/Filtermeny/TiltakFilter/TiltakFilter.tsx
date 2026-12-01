@@ -22,14 +22,19 @@ const refusjonFilterTiltak: OptionProps[] = [
         label: 'VTA-O',
         description: 'Varig tilrettelagt arbeid i ordinær virksomhet',
     },
+    {
+        value: Tiltak.INKLUDERINGSTILSKUDD,
+        label: 'Inkluderingstilskudd',
+    },
 ].toSorted((a, b) => a.label.localeCompare(b.label, 'nb'));
 
 interface Props {
     filter: Filter;
     oppdaterFilter: (nyttFilter: Partial<Filter>) => void;
+    visInkluderingstilskudd?: boolean;
 }
 
-const TiltakFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter }) => {
+const TiltakFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, visInkluderingstilskudd = false }) => {
     return (
         <div role="menubar" aria-label="meny for filtrering av refusjoner">
             <ExpansionCard size="small" aria-label="Small-variant" defaultOpen={true}>
@@ -44,6 +49,9 @@ const TiltakFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter }) => {
                     >
                         {refusjonFilterTiltak
                             .filter((option: OptionProps) => {
+                                if (option.value === Tiltak.INKLUDERINGSTILSKUDD && !visInkluderingstilskudd) {
+                                    return false;
+                                }
                                 return !option.hidden;
                             })
                             .map((option: OptionProps, index: number) => (

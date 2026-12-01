@@ -26,7 +26,7 @@ export const inntektSchema = z
     .superRefine((data, ctx) => {
         if (!data.harOpptjentInntektIPerioden && !data.harIkkeOpptjentInntekterIPerioden) {
             ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 path: ['harIkkeOpptjentInntekterIPerioden'],
                 message: 'Du må velge minst én inntekt eller bekrefte at det ikke er opptjent inntekter i perioden',
             });
@@ -125,7 +125,8 @@ function InntektTabell(props: Props) {
                 <VStack gap="space-2">
                     <Label size="small">Inntektsopplysninger hentes automatisk fra a-meldingen</Label>
                     <BodyShort size="small">
-                        Huk av de inntektene som er opptjent i {månedsNavn(tilskuddsgrunnlag.tilskuddFom)}, og som er
+                        Huk av de inntektene som er opptjent i perioden{' '}
+                        {formaterPeriode(tilskuddsgrunnlag.tilskuddFom, tilskuddsgrunnlag.tilskuddTom)}, og som er
                         tilknyttet denne refusjonen for {tiltakstypeTekst[tilskuddsgrunnlag.tiltakstype]}.
                     </BodyShort>
                 </VStack>

@@ -1,27 +1,33 @@
 import React, { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ZodTypeAny } from 'zod';
+import z, { ZodType } from 'zod';
 import { useNavigate } from 'react-router';
-import { BodyShort, Box, Heading, HStack, Tag, VStack } from '@navikt/ds-react';
 
-import HemmeligAdresseVarsel from '~/HemmeligAdresseVarsel';
+import { BodyShort, Box, Heading, HStack, List, Tag, VStack } from '@navikt/ds-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { godkjennRefusjon, godkjennRefusjonMedNullbeløp } from '@/services/rest-service';
 import RefusjonFullførNullbeløpModal from '@/refusjon/RefusjonSide/refusjonFullførNullbeløp/RefusjonFullførNullbeløpModal';
 import RefusjonGodkjennModal from '@/refusjon/RefusjonSide/RefusjonGodkjennModal';
 import SummeringBoks from '@/refusjon/RefusjonSide/SummeringBoks';
+import Oppsummering from '@/refusjon/RefusjonSide/Oppsummering';
+import Bekreftelse, {
+    BekreftelseFields,
+    bekreftelseDefaultValues,
+    bekreftelseSchema,
+} from '@/refusjon/RefusjonSide/Bekreftelse';
+
+import HemmeligAdresseVarsel from '~/HemmeligAdresseVarsel';
 import { Aktsomhet, Refusjon, statusTekst, tiltakstypeTekst } from '~/types';
 import { MainContainer } from '~/Container';
 import { formaterDato } from '~/utils';
-import { godkjennRefusjon, godkjennRefusjonMedNullbeløp } from '@/services/rest-service';
-import { storForbokstav } from '~/utils/stringUtils';
+import { refusjonsnummer, storForbokstav } from '~/utils/stringUtils';
+import Utregning from '~/Utregning';
 
 import Bruttolonn, { BruttolonnFields, bruttolonnDefaultValues, lagBruttolonnSchema } from './Bruttolonn';
 import Fravaer, { FravaerFields, fravaerDefaultValues, fravaerSchema } from './Fravaer';
 import useRefusjonsideSteg, { Seksjon, Steg } from './useRefusjonsideSteg';
-import Oppsummering from './Oppsummering';
 import { InntektFields, inntektDefaultValues, InntektTabell, inntektSchema, KreverInntekter } from './Inntekter';
-import Bekreftelse, { BekreftelseFields, bekreftelseDefaultValues, bekreftelseSchema } from './Bekreftelse';
-import Utregning from './Utregning';
+import StandardVilkaar from './StandardVilkaar';
 import KontonummerOgKid, {
     kidOgKontonummerDefaultValues,
     KidOgKontonummerFields,
@@ -36,7 +42,10 @@ interface Props {
 type RefusjonFormFields = FravaerFields & InntektFields & BruttolonnFields & KidOgKontonummerFields & BekreftelseFields;
 
 const schema = (refusjon: Refusjon, seksjon: Record<Seksjon, boolean>) => {
-    let schema: ZodTypeAny = fravaerSchema;
+    let schema: ZodType<Partial<RefusjonFormFields>, Partial<RefusjonFormFields>> = z.object({});
+    if (seksjon.FRAVAER) {
+        schema = schema.and(fravaerSchema);
+    }
     if (seksjon.INNTEKT_TABELL) {
         schema = schema.and(inntektSchema);
     }
@@ -54,13 +63,13 @@ const schema = (refusjon: Refusjon, seksjon: Record<Seksjon, boolean>) => {
 
 const NyRefusjonside = (props: Props) => {
     const { refusjon, aktsomhet } = props;
-    const { tilskuddsgrunnlag, beregning } = refusjon.refusjonsgrunnlag;
+    const { tilskuddsgrunnlag } = refusjon.refusjonsgrunnlag;
 
     const navigate = useNavigate();
-    const { steg, seksjon, endreSteg } = useRefusjonsideSteg();
+    const { steg, seksjon, endreSteg } = useRefusjonsideSteg(refusjon);
     const [visGodkjennModal, setVisGodkjennModal] = useState<boolean>(false);
 
-    const form = useForm<RefusjonFormFields>({
+    const form = useForm<Partial<RefusjonFormFields>>({
         defaultValues: {
             ...fravaerDefaultValues(refusjon),
             ...inntektDefaultValues(refusjon),
@@ -105,7 +114,7 @@ const NyRefusjonside = (props: Props) => {
 
     return (
         <>
-            <MainContainer rolle="arbeidsgiver" bredde="lg">
+            <MainContainer rolle="arbeidsgiver">
                 <Box background="default" padding={{ xs: 'space-16', md: 'space-32' }}>
                     <VStack gap={{ xs: 'space-40', md: 'space-64' }}>
                         <VStack gap="space-24">
@@ -113,7 +122,7 @@ const NyRefusjonside = (props: Props) => {
                                 <HStack align="start" gap="space-16" justify="space-between" wrap>
                                     <div>
                                         <Heading level="1" size="medium">
-                                            Refusjonsnr {tilskuddsgrunnlag.avtaleNr}-{tilskuddsgrunnlag.løpenummer}
+                                            Refusjonsnr {refusjonsnummer(tilskuddsgrunnlag)}
                                         </Heading>
                                         <BodyShort size="small">
                                             {storForbokstav(tiltakstypeTekst[tilskuddsgrunnlag.tiltakstype])}
@@ -145,8 +154,26 @@ const NyRefusjonside = (props: Props) => {
                                                 status={refusjon.status}
                                             />
                                         )}
-                                        {seksjon.UTREGNING && <Utregning refusjon={refusjon} />}
-                                        {seksjon.BEKREFTELSE && <Bekreftelse />}
+                                        {seksjon.UTREGNING && (
+                                            <Utregning
+                                                utregning={refusjon.utregning}
+                                                tilskuddsgrunnlag={tilskuddsgrunnlag}
+                                                inntektsgrunnlag={refusjon.refusjonsgrunnlag.inntektsgrunnlag}
+                                            />
+                                        )}
+                                        {seksjon.BEKREFTELSE && (
+                                            <VStack gap="space-12">
+                                                <StandardVilkaar />
+                                                <Bekreftelse>
+                                                    <List>
+                                                        <List.Item>Innholdet i avtalen er korrekt</List.Item>
+                                                        <List.Item>
+                                                            Kravene til arbeidsgiver er lest og forstått
+                                                        </List.Item>
+                                                    </List>
+                                                </Bekreftelse>
+                                            </VStack>
+                                        )}
                                     </VStack>
                                 </form>
                             </FormProvider>
@@ -162,7 +189,7 @@ const NyRefusjonside = (props: Props) => {
                     godkjennRefusjonen={godkjennRefusjonen}
                 />
             )}
-            {visGodkjennModal && beregning?.refusjonsbeløp !== 0 && (
+            {visGodkjennModal && steg !== Steg.NULLBELOP && (
                 <RefusjonGodkjennModal
                     refusjon={refusjon}
                     visGodkjennModal={visGodkjennModal}
