@@ -9,7 +9,11 @@ function InnblikkSporing() {
 
     useEffect(() => {
         if (sporingAktiv) {
-            lastInnSporingsskript(window.location.hostname, preInnsending(hentSidetype, 'saksbehandler'));
+            lastInnSporingsskript(
+                window.location.hostname,
+                'saksbehandler',
+                preInnsending(hentSidetype, 'saksbehandler')
+            );
         }
     }, [sporingAktiv]);
 

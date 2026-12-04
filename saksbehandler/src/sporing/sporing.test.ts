@@ -6,8 +6,8 @@ import {
     SPORING_ORIGIN,
     SPORING_SCRIPT_SRC_DEV,
     SPORING_SCRIPT_SRC_PROD,
-    SPORING_WEBSITE_ID_DEV,
-    SPORING_WEBSITE_ID_PROD,
+    SPORING_WEBSITE_ID_INTERN_DEV,
+    SPORING_WEBSITE_ID_INTERN_PROD,
 } from '~/sporing/config';
 import { sladdFnrOgNavIdent } from '~/sporing/sladding';
 import { hentSidetype } from './sporing';
@@ -23,9 +23,12 @@ describe('sporing', () => {
         expect(hentSporingsSkriptUrl('tiltak-refusjon.dev.nav.no')).toBe(SPORING_SCRIPT_SRC_DEV);
         expect(hentSporingsSkriptUrl('tiltak-refusjon.nav.no')).toBe(SPORING_SCRIPT_SRC_PROD);
 
-        expect(hentNettstedId('localhost')).toBe(SPORING_WEBSITE_ID_DEV);
-        expect(hentNettstedId('tiltak-refusjon.dev.nav.no')).toBe(SPORING_WEBSITE_ID_DEV);
-        expect(hentNettstedId('tiltak-refusjon.nav.no')).toBe(SPORING_WEBSITE_ID_PROD);
+        expect(hentNettstedId('localhost', 'saksbehandler')).toBe(SPORING_WEBSITE_ID_INTERN_DEV);
+        expect(hentNettstedId('tiltak-refusjon.intern.dev.nav.no', 'saksbehandler')).toBe(
+            SPORING_WEBSITE_ID_INTERN_DEV
+        );
+        expect(hentNettstedId('tiltak-refusjon.intern.nav.no', 'saksbehandler')).toBe(SPORING_WEBSITE_ID_INTERN_PROD);
+        expect(hentNettstedId('ukjent.nav.no', 'saksbehandler')).toBeUndefined();
     });
 
     it('mapper stier til sidetyper', () => {
