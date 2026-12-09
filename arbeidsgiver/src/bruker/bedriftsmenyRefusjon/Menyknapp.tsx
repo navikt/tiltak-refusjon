@@ -41,7 +41,10 @@ const Menyknapp: FunctionComponent = () => {
 
     return (
         <button
+            type="button"
             className={cls.element('menyknapp')}
+            aria-expanded={menyApen}
+            aria-controls="bedriftsmeny-innhold"
             onClick={() => {
                 setMenyApen((prevState) => !prevState);
             }}

@@ -21,6 +21,7 @@ const Bedriftsmeny = () => {
         bedriftvalg,
         setBedriftvalg,
         sokefelt,
+        setMenyApen,
     } = context;
 
     const { initBedriftmenyContext } = useOrganisasjon(
@@ -36,13 +37,30 @@ const Bedriftsmeny = () => {
         initBedriftmenyContext();
     }, [initBedriftmenyContext]);
 
+    useEffect(() => {
+        if (!menyApen) {
+            return;
+        }
+        const lukkMedEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setMenyApen(false);
+            }
+        };
+        document.addEventListener('keydown', lukkMedEscape);
+        return () => document.removeEventListener('keydown', lukkMedEscape);
+    }, [menyApen, setMenyApen]);
+
     return (
         <div className={cls.className}>
             {((organisasjonstre && organisasjonstre?.list?.length > 0) || sokefelt.aktivt) && (
                 <nav>
                     <div className={cls.element('container')}>
                         <Menyknapp />
-                        <div className={cls.element('meny-container', menyApen ? 'open' : '')} aria-hidden={!menyApen}>
+                        <div
+                            id="bedriftsmeny-innhold"
+                            className={cls.element('meny-container', menyApen ? 'open' : '')}
+                            inert={!menyApen}
+                        >
                             <div className={cls.element('meny-wrapper')}>
                                 <MenyInnhold />
                             </div>
