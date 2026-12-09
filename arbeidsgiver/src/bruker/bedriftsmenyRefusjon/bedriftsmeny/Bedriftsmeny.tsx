@@ -47,16 +47,18 @@ const Bedriftsmeny = () => {
                 setMenyApen(false);
             }
         };
-        const lukkVedKlikkUtenfor = (event: MouseEvent) => {
+        const lukkVedKlikkUtenfor = (event: Event) => {
             if (!containerRef.current?.contains(event.target as Node)) {
                 setMenyApen(false);
             }
         };
         document.addEventListener('keydown', lukkMedEscape);
         document.addEventListener('mousedown', lukkVedKlikkUtenfor);
+        document.addEventListener('focusin', lukkVedKlikkUtenfor);
         return () => {
             document.removeEventListener('keydown', lukkMedEscape);
             document.removeEventListener('mousedown', lukkVedKlikkUtenfor);
+            document.removeEventListener('focusin', lukkVedKlikkUtenfor);
         };
     }, [menyApen, setMenyApen]);
 
@@ -64,15 +66,7 @@ const Bedriftsmeny = () => {
         <div className={cls.className}>
             {((organisasjonstre && organisasjonstre?.list?.length > 0) || sokefelt.aktivt) && (
                 <nav>
-                    <div
-                        ref={containerRef}
-                        className={cls.element('container')}
-                        onBlur={(event) => {
-                            if (menyApen && !event.currentTarget.contains(event.relatedTarget)) {
-                                setMenyApen(false);
-                            }
-                        }}
-                    >
+                    <div ref={containerRef} className={cls.element('container')}>
                         <Menyknapp />
                         <div
                             id="bedriftsmeny-innhold"
