@@ -79,7 +79,12 @@ const InntekterFraTiltaketSpørsmål: FunctionComponent<Properties> = ({ setVisR
                     eller bruttolønn blir høyere.
                 </i>
             </p>
-            <RadioGroup legend="" className={cls.element('inntekter-kun-fra-tiltaket')} value={inntekterKunTiltaket}>
+            <RadioGroup
+                legend="Er inntektene tilknyttet denne refusjonen?"
+                hideLegend
+                className={cls.element('inntekter-kun-fra-tiltaket')}
+                value={inntekterKunTiltaket}
+            >
                 <Radio
                     name="inntekterKunFraTiltaket"
                     value={true}
