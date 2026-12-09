@@ -23,7 +23,7 @@ const RefusjonFeilet: FunctionComponent<Props> = ({
                 For å få tilgang til refusjoner for din virksomhet må du ha en av disse Altinn-roller:
             </BodyShort>
             <ul className={cls.element('liste')}>
-                <li>lønn og personalmedarbeider</li>
+                <li>lønn med personopplysninger av særlig kategori</li>
                 <li>regnskapsfører lønn</li>
                 <li>regnskapsfører med signeringsrettighet</li>
             </ul>

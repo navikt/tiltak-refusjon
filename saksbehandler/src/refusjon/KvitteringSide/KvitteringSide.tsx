@@ -22,7 +22,7 @@ import { MainContainer } from '~/Container';
 
 const etikettForRefusjonStatus = (refusjon: Refusjon): ReactElement => {
     if (refusjon.status === RefusjonStatus.UTBETALING_FEILET) {
-        return <Tag variant="warning">{storForbokstav(statusTekst[refusjon.status])} </Tag>;
+        return <Tag variant="error">{storForbokstav(statusTekst[refusjon.status])} </Tag>;
     }
     return (
         <Tag variant="info">
