@@ -29,9 +29,7 @@ const KvitteringKorreksjon = (props: Props) => {
         <MainContainer rolle="arbeidsgiver">
             <Boks variant="hvit">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Heading size="large" role="heading">
-                        Kvittering for korrigert refusjon
-                    </Heading>
+                    <Heading size="large">Kvittering for korrigert refusjon</Heading>
                     <Tag variant="info">
                         {storForbokstav(korreksjonStatusTekst[korreksjon.status])}{' '}
                         {korreksjon.status === KorreksjonStatus.TILLEGSUTBETALING &&
@@ -68,9 +66,7 @@ const KvitteringKorreksjon = (props: Props) => {
                 <ExpansionCard.Content>
                     <Boks variant="hvit">
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Heading size="large" role="heading">
-                                Kvittering for refusjon
-                            </Heading>
+                            <Heading size="large">Kvittering for refusjon</Heading>
                             <Tag variant="info">
                                 Sendt krav {formaterDato(refusjon.godkjentAvArbeidsgiver!, NORSK_DATO_OG_TID_FORMAT)}
                             </Tag>

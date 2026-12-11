@@ -1,4 +1,4 @@
-import { Table } from '@navikt/ds-react';
+import { Link, Table } from '@navikt/ds-react';
 import { FunctionComponent } from 'react';
 import { useNavigate } from 'react-router';
 import StatusTekst from '~/StatusTekst';
@@ -20,18 +20,16 @@ type Props = {
 const OversiktsTabellBody: FunctionComponent<Props> = ({ refusjoner, avtalepart }) => {
     const navigate = useNavigate();
 
+    const lenkeTilRefusjonEllerKorreksjon = (refusjon: BegrensetRefusjon, avtalepart: Avtalepart) =>
+        refusjon.korreksjonId && avtalepart === 'saksbehandler'
+            ? `/korreksjon/${refusjon.korreksjonId}`
+            : `/refusjon/${refusjon.id}`;
+
     const navigerTilRefusjonEllerKorreksjon = (refusjon: BegrensetRefusjon, avtalepart: Avtalepart) => {
-        if (refusjon.korreksjonId && avtalepart === 'saksbehandler') {
-            navigate({
-                pathname: `/korreksjon/${refusjon.korreksjonId}`,
-                search: window.location.search,
-            });
-        } else {
-            navigate({
-                pathname: `/refusjon/${refusjon.id}`,
-                search: window.location.search,
-            });
-        }
+        navigate({
+            pathname: lenkeTilRefusjonEllerKorreksjon(refusjon, avtalepart),
+            search: window.location.search,
+        });
     };
 
     function skalViseGodkjenningsfrist(refusjon: BegrensetRefusjon) {
@@ -50,7 +48,19 @@ const OversiktsTabellBody: FunctionComponent<Props> = ({ refusjoner, avtalepart 
                     }}
                 >
                     <Table.DataCell textSize="small">
-                        {refusjonsnummer(refusjon.refusjonsgrunnlag.tilskuddsgrunnlag)}
+                        <Link
+                            href={lenkeTilRefusjonEllerKorreksjon(refusjon, avtalepart) + window.location.search}
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                                    return;
+                                }
+                                event.preventDefault();
+                                navigerTilRefusjonEllerKorreksjon(refusjon, avtalepart);
+                            }}
+                        >
+                            {refusjonsnummer(refusjon.refusjonsgrunnlag.tilskuddsgrunnlag)}
+                        </Link>
                     </Table.DataCell>
                     <Table.DataCell textSize="small">
                         {kunStorForbokstav(

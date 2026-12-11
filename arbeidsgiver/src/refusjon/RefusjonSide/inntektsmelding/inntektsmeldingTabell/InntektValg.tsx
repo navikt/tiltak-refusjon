@@ -35,7 +35,12 @@ const InntektValg: FunctionComponent<Props> = ({ inntekt, kvitteringVisning, ref
     return (
         <td>
             {!kvitteringVisning && (
-                <RadioGroup legend="" className="inntektsmelding__inntektsvalg" value={inntektValg}>
+                <RadioGroup
+                    legend="Opptjent i perioden"
+                    hideLegend
+                    className="inntektsmelding__inntektsvalg"
+                    value={inntektValg}
+                >
                     <Radio
                         value="Ja"
                         onChange={(event: ChangeEvent<HTMLInputElement>) => {

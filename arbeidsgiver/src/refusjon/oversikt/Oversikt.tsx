@@ -23,7 +23,7 @@ const Oversikt: FunctionComponent = () => {
     useOppdaterPagedata(pageable, valgtBedrift, setValgtBedrift);
 
     return (
-        <nav className={cls.className} aria-label="Main">
+        <div className={cls.className}>
             {refusjoner.length > 0 ? (
                 <>
                     <LenkePanel refusjoner={pageable.refusjoner} />
@@ -38,7 +38,7 @@ const Oversikt: FunctionComponent = () => {
             ) : (
                 <FinnerIngenRefusjoner orgnr={brukerContext.valgtBedrift.valgtOrg?.[0].OrganizationNumber} />
             )}
-        </nav>
+        </div>
     );
 };
 

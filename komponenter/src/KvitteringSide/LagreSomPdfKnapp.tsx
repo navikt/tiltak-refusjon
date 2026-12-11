@@ -9,11 +9,12 @@ const LagreSomPdfKnapp: FunctionComponent<{ avtaleId: string }> = (props) => {
             style={{ minWidth: '12rem' }}
             icon={<FileIcon aria-hidden />}
             variant="secondary"
-            onClick={() => {
-                window.open(href);
-            }}
+            as="a"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
         >
-            Lagre som PDF
+            Lagre som PDF <span className="navds-sr-only">(åpnes i ny fane)</span>
         </Button>
     );
 };

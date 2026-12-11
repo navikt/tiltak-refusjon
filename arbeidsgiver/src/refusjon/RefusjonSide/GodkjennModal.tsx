@@ -19,10 +19,10 @@ const GodkjennModal: FunctionComponent<Props> = ({
     children,
 }: PropsWithChildren<Props>) => {
     return (
-        <Modal open={isOpen} onClose={() => lukkModal()} aria-label="">
+        <Modal open={isOpen} onClose={() => lukkModal()} aria-labelledby="godkjenn-modal-tittel">
             <Modal.Body>
                 <div style={{ margin: '2rem', maxWidth: '40rem' }}>
-                    <Heading size="large" style={{ textAlign: 'center' }}>
+                    <Heading id="godkjenn-modal-tittel" size="large" style={{ textAlign: 'center' }}>
                         {tittel}
                     </Heading>
                     <VerticalSpacer rem={2} />

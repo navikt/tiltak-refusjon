@@ -55,7 +55,7 @@ const KvitteringSide = (props: Props) => {
         <MainContainer rolle="arbeidsgiver">
             <Boks variant="hvit">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Heading size="large" role="heading">
+                    <Heading size="large">
                         Refusjon for {tiltakstypeTekst[refusjon.refusjonsgrunnlag.tilskuddsgrunnlag.tiltakstype]}
                     </Heading>
                     {etikettForRefusjonStatus(refusjon)}
