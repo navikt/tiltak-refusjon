@@ -31,8 +31,7 @@ function SporingInfo() {
                     <VStack gap="space-8">
                         <BodyShort size="small">
                             Vi registrerer hvilke sider som blir åpnet, hvilken type side det er, og hvilken side du kom
-                            fra. Fødselsnummer og NAV-ident blir fjernet før dataene sendes, og vi lagrer ikke søkeord
-                            eller annet innhold fra adressefeltet.
+                            fra. Fødselsnummer og NAV-ident lagres ikke.
                         </BodyShort>
                         <BodyShort size="small">
                             Statistikken brukes til å forbedre løsningen, ikke til å følge med på den enkelte

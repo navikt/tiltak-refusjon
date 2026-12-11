@@ -26,7 +26,7 @@ describe('InnblikkSporing', () => {
         });
 
         const script = document.getElementById(SPORING_SCRIPT_ID) as HTMLScriptElement;
-        expect(script.getAttribute('data-website-id')).toBe('a901f04e-0b4c-438e-9d98-89021358556a');
+        expect(script.getAttribute('data-website-id')).toBe('ed482e7e-3ffb-4503-bf02-603b885edd49');
         expect(script.getAttribute('data-tag')).toBe('tiltak-refusjon');
         expect(script.getAttribute('data-before-send')).toBe('beforeSendAnalytics');
         expect(script.getAttribute('data-exclude-search')).toBe('true');

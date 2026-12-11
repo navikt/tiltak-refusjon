@@ -48,7 +48,7 @@ function InnblikkSporing() {
         }
 
         aktiverSporing();
-        lastInnSporingsskript(window.location.hostname, preInnsending(hentSidetype, 'arbeidsgiver'));
+        lastInnSporingsskript(window.location.hostname, 'arbeidsgiver', preInnsending(hentSidetype, 'arbeidsgiver'));
     }, [harGittSamtykke]);
 
     return null;

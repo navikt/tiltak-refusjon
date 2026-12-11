@@ -23,9 +23,10 @@ describe('sporing', () => {
         expect(hentSporingsSkriptUrl('tiltak-refusjon.dev.nav.no')).toBe(SPORING_SCRIPT_SRC_DEV);
         expect(hentSporingsSkriptUrl('tiltak-refusjon.nav.no')).toBe(SPORING_SCRIPT_SRC_PROD);
 
-        expect(hentNettstedId('localhost')).toBe(SPORING_WEBSITE_ID_DEV);
-        expect(hentNettstedId('tiltak-refusjon.dev.nav.no')).toBe(SPORING_WEBSITE_ID_DEV);
-        expect(hentNettstedId('tiltak-refusjon.nav.no')).toBe(SPORING_WEBSITE_ID_PROD);
+        expect(hentNettstedId('localhost', 'arbeidsgiver')).toBe(SPORING_WEBSITE_ID_DEV);
+        expect(hentNettstedId('tiltak-refusjon.ekstern.dev.nav.no', 'arbeidsgiver')).toBe(SPORING_WEBSITE_ID_DEV);
+        expect(hentNettstedId('tiltak-refusjon.nav.no', 'arbeidsgiver')).toBe(SPORING_WEBSITE_ID_PROD);
+        expect(hentNettstedId('ukjent.nav.no', 'arbeidsgiver')).toBeUndefined();
     });
 
     it('mapper stier til sidetyper', () => {
