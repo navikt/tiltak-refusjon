@@ -51,8 +51,11 @@ const OversiktsTabellBody: FunctionComponent<Props> = ({ refusjoner, avtalepart 
                         <Link
                             href={lenkeTilRefusjonEllerKorreksjon(refusjon, avtalepart) + window.location.search}
                             onClick={(event) => {
-                                event.preventDefault();
                                 event.stopPropagation();
+                                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                                    return;
+                                }
+                                event.preventDefault();
                                 navigerTilRefusjonEllerKorreksjon(refusjon, avtalepart);
                             }}
                         >
