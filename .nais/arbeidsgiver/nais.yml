@@ -30,7 +30,7 @@ spec:
         - application: "{{this}}"
         {{/each}}
         - application: nav-dekoratoren
-          namespace: personbruker
+          namespace: navno
       external:
       {{#each host}}
         - host: "{{this}}"
