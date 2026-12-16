@@ -169,6 +169,9 @@ importers:
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
+      '@navikt/fnr-guard':
+        specifier: 1.1.0
+        version: 1.1.0
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(supports-color@7.2.0)
@@ -1051,6 +1054,11 @@ packages:
 
   '@navikt/ds-tokens@8.21.0':
     resolution: {integrity: sha512-sCD5F/CuWXXTEqiq9IRLZuklqedMKL5KjdlhncS9v8YQ8jElIRXF+1kEdhsAFH7M2d5MJkgUT2YH+1Kt2p6Q/Q==, tarball: https://npm.pkg.github.com/download/@navikt/ds-tokens/8.21.0/949e31cda0c51fa5022c09de3ed9f9a279c8da1f}
+
+  '@navikt/fnr-guard@1.1.0':
+    resolution: {integrity: sha512-1BCFaCLnR8ouzOu2abwMAfnK5hhCRnQ52Ow9d7/YHOuD8mJQkEbj/oyroaAM38Gpwb7gX469abEM4b3gYOJO6w==, tarball: https://npm.pkg.github.com/download/@navikt/fnr-guard/1.1.0/84bd807d4916d9564214fede4318a93e5931f835}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@navikt/fnrvalidator@2.2.1':
     resolution: {integrity: sha512-R6x3MBFC0E/B7oTs+P2jAP+ym7+d6cwSpDsLeMja9IwPpJq3HV/OClFBVWm9fJZPmXfumKRMGy6gqsQPj90ftg==, tarball: https://npm.pkg.github.com/download/@navikt/fnrvalidator/2.2.1/37ed0feb23a7525139ad5512684ff6b0977112c6}
@@ -3682,6 +3690,8 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@navikt/ds-tokens@8.21.0': {}
+
+  '@navikt/fnr-guard@1.1.0': {}
 
   '@navikt/fnrvalidator@2.2.1': {}
 

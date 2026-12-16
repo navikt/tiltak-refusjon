@@ -1,1 +1,2 @@
+FNR_GUARD_HOOK=1 pnpm exec fnr-guard scan --staged
 pnpm --silent run prettier:fix && pnpm run lint:fix && pnpm --filter tiltak-refusjon-arbeidsgiver run pretty-svg
