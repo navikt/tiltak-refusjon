@@ -6,7 +6,7 @@ import { useParams } from 'react-router';
 
 import VerticalSpacer from '~/VerticalSpacer';
 
-import { Alert, Radio, RadioGroup, TextField, Heading, Label, BodyShort, debounce } from '@navikt/ds-react';
+import { Alert, Radio, RadioGroup, TextField, Heading, BodyShort, debounce } from '@navikt/ds-react';
 import BEMHelper from '~/utils/bem';
 import { tiltakstypeTekst } from '~/types/messages';
 import { formaterDato } from '~/utils';
@@ -66,11 +66,13 @@ const TidligereRefunderbarBeløp: FunctionComponent<Properties> = ({ refusjon }:
                 har vært fraværende på grunn av egen eller barns sykdom i denne perioden.
             </Alert>
             <VerticalSpacer rem={1.75} />
-            <Label>Har deltaker hatt fravær med lønn som blir refundert av Nav i denne perioden?</Label>
-
-            <RadioGroup legend="" value={fratrekk} className={cls.element('fratrekk-sykepenger-radiogroup')}>
+            <RadioGroup
+                legend="Har deltaker hatt fravær med lønn som blir refundert av Nav i denne perioden?"
+                value={fratrekk}
+                className={cls.element('fratrekk-sykepenger-radiogroup')}
+            >
                 <Radio
-                    name=""
+                    name="fratrekkSykepenger"
                     value={true}
                     onChange={(event: ChangeEvent<HTMLInputElement>) => {
                         setFratrekk(event.currentTarget.checked);
@@ -80,7 +82,7 @@ const TidligereRefunderbarBeløp: FunctionComponent<Properties> = ({ refusjon }:
                     Ja
                 </Radio>
                 <Radio
-                    name=""
+                    name="fratrekkSykepenger"
                     value={false}
                     onChange={(event: ChangeEvent<HTMLInputElement>) => {
                         setFratrekk(!event.currentTarget.checked);

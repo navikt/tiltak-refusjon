@@ -120,7 +120,7 @@ const OversiktsTabell = (props: Props) => {
     };
 
     return (
-        <Table role="list" className={styles.oversiktTabell} sort={sort} onSortChange={handleSort}>
+        <Table className={styles.oversiktTabell} sort={sort} onSortChange={handleSort}>
             <OversiktsTabellHeader headers={tableHeaders} sort={sort} />
             <OversiktsTabellBody refusjoner={refusjoner} avtalepart={avtalepart} />
         </Table>

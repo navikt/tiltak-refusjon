@@ -11,7 +11,8 @@ const AMeldingBanner = () => {
                     rel="noopener noreferrer"
                     href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/a-meldingen/levere/levering-fra-system/"
                 >
-                    A-melding – levering som filvedlegg - Skatteetaten
+                    A-melding – levering som filvedlegg - Skatteetaten{' '}
+                    <span className="navds-sr-only">(åpnes i ny fane)</span>
                 </Link>
             </Alert>
         </InnholdContainer>

@@ -10,7 +10,7 @@ const OversiktsTabellSuspense = (props: PropsWithChildren) => {
     return (
         <Suspense
             fallback={
-                <Table role="list" className={styles.oversiktTabell}>
+                <Table className={styles.oversiktTabell}>
                     <OversiktsTabellHeader headers={tableHeaders} />
                     <Table.Body>
                         {[1, 2, 3].map((value) => (

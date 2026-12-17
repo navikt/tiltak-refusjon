@@ -19,7 +19,7 @@ const BekreftelseModal: FunctionComponent<Props & PropsWithChildren> = (props) =
             <Modal
                 open={props.isOpen}
                 onClose={() => props.lukkModal()}
-                aria-label="modal"
+                aria-label={props.tittel}
                 className={cls.element('container')}
                 style={props.containerStyle}
             >

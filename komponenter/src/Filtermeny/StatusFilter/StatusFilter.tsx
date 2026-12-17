@@ -33,12 +33,17 @@ const StatusFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, option
     ];
 
     return (
-        <ExpansionCard size="small" aria-label="Small-variant" defaultOpen={true}>
+        <ExpansionCard size="small" aria-label="Status" defaultOpen={true}>
             <ExpansionCard.Header>
                 <ExpansionCard.Title size="small">Status</ExpansionCard.Title>
             </ExpansionCard.Header>
             <ExpansionCard.Content>
-                <RadioGroup size="small" legend="" value={filter.status === undefined ? '' : filter.status}>
+                <RadioGroup
+                    size="small"
+                    legend="Status"
+                    hideLegend
+                    value={filter.status === undefined ? '' : filter.status}
+                >
                     {refusjonFilterStatus
                         .filter((option: OptionProps) => {
                             return !option.hidden;
@@ -46,7 +51,6 @@ const StatusFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, option
                         .map((option: OptionProps, index: number) => (
                             <Radio
                                 key={index}
-                                role="radio"
                                 value={option.value}
                                 onChange={(event) => {
                                     const nyStatus = event.currentTarget.value as RefusjonStatus;

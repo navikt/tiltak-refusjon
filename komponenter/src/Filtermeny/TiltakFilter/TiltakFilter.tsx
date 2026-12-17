@@ -36,15 +36,16 @@ interface Props {
 
 const TiltakFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, visInkluderingstilskudd = false }) => {
     return (
-        <div role="menubar" aria-label="meny for filtrering av refusjoner">
-            <ExpansionCard size="small" aria-label="Small-variant" defaultOpen={true}>
+        <div>
+            <ExpansionCard size="small" aria-label="Tiltakstype" defaultOpen={true}>
                 <ExpansionCard.Header>
                     <ExpansionCard.Title size="small">Tiltakstype</ExpansionCard.Title>
                 </ExpansionCard.Header>
                 <ExpansionCard.Content>
                     <RadioGroup
                         size="small"
-                        legend=""
+                        legend="Tiltakstype"
+                        hideLegend
                         value={filter.tiltakstype === undefined ? '' : filter.tiltakstype}
                     >
                         {refusjonFilterTiltak
@@ -57,7 +58,6 @@ const TiltakFilter: FunctionComponent<Props> = ({ filter, oppdaterFilter, visInk
                             .map((option: OptionProps, index: number) => (
                                 <Radio
                                     key={index}
-                                    role="radio"
                                     value={option.value}
                                     description={option.description}
                                     onChange={(event) => {

@@ -43,39 +43,43 @@ const BedriftListe = () => {
                                 bedriftvalg.type === BedriftvalgType.ENKELBEDRIFT ? 'skjule' : ''
                             )}
                         >
-                            <Checkbox
-                                value={''}
+                            <div
                                 className={cls.element('checkbox')}
-                                checked={!!matchParentOrganisasjon(org)}
-                                onChange={() => {
-                                    if (bedriftvalg.type !== BedriftvalgType.ALLEBEDRIFTER) {
-                                        const element = matchParentOrganisasjon(org);
-                                        if (element) {
-                                            const valg = {
-                                                type: bedriftvalg.type,
-                                                valgtOrg: bedriftvalg.valgtOrg.filter((e) => e !== element),
-                                                pageData: initPageData,
-                                                feilstatus: undefined,
-                                            };
-                                            setBedriftvalg(valg);
-                                            if (callbackAlleClick) {
-                                                setValgtBedrift(valg);
-                                            }
-                                        } else {
-                                            const valg = {
-                                                ...bedriftvalg,
-                                                valgtOrg: [...bedriftvalg.valgtOrg, ...org.Underenheter],
-                                            };
-                                            setBedriftvalg(valg);
-                                            if (callbackAlleClick) {
-                                                setValgtBedrift(valg);
+                                inert={bedriftvalg.type === BedriftvalgType.ENKELBEDRIFT}
+                            >
+                                <Checkbox
+                                    value={''}
+                                    checked={!!matchParentOrganisasjon(org)}
+                                    onChange={() => {
+                                        if (bedriftvalg.type !== BedriftvalgType.ALLEBEDRIFTER) {
+                                            const element = matchParentOrganisasjon(org);
+                                            if (element) {
+                                                const valg = {
+                                                    type: bedriftvalg.type,
+                                                    valgtOrg: bedriftvalg.valgtOrg.filter((e) => e !== element),
+                                                    pageData: initPageData,
+                                                    feilstatus: undefined,
+                                                };
+                                                setBedriftvalg(valg);
+                                                if (callbackAlleClick) {
+                                                    setValgtBedrift(valg);
+                                                }
+                                            } else {
+                                                const valg = {
+                                                    ...bedriftvalg,
+                                                    valgtOrg: [...bedriftvalg.valgtOrg, ...org.Underenheter],
+                                                };
+                                                setBedriftvalg(valg);
+                                                if (callbackAlleClick) {
+                                                    setValgtBedrift(valg);
+                                                }
                                             }
                                         }
-                                    }
-                                }}
-                            >
-                                <span></span>
-                            </Checkbox>
+                                    }}
+                                >
+                                    <span></span>
+                                </Checkbox>
+                            </div>
                             <Link
                                 href="#nav.no"
                                 className={cls.element('juridisk-lenke')}
@@ -121,6 +125,7 @@ const BedriftListe = () => {
                                             bedriftListe && bedriftListe[index]?.apnet ? 'open' : ''
                                         )}
                                         key={underenhetIndex}
+                                        inert={!(bedriftListe && bedriftListe[index]?.apnet)}
                                     >
                                         <div className={cls.element('underenhet-container')}>
                                             <div
@@ -128,6 +133,7 @@ const BedriftListe = () => {
                                                     'underenhet-checkbox',
                                                     bedriftvalg.type === BedriftvalgType.ENKELBEDRIFT ? 'skjule' : ''
                                                 )}
+                                                inert={bedriftvalg.type === BedriftvalgType.ENKELBEDRIFT}
                                             >
                                                 <Checkbox
                                                     value={''}
