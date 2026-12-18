@@ -2,7 +2,7 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 import { Router } from 'express';
 
 import { apiConfig } from '@/config';
-import { requestOboToken, getScopeFromClientId } from '@/auth/token';
+import { beskrivTokenfeil, requestOboToken, getScopeFromClientId } from '@/auth/token';
 
 export default (router: Router) => {
     const config = apiConfig();
@@ -14,7 +14,7 @@ export default (router: Router) => {
                 req.headers.authorization = `Bearer ${accessToken}`;
                 next();
             } catch (e) {
-                console.error(e);
+                console.error('Klarte ikke å hente token til API-et:', beskrivTokenfeil(e));
                 res.sendStatus(500);
             }
         },

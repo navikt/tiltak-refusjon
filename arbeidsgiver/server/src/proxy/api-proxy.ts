@@ -1,7 +1,7 @@
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { Router } from 'express';
 
-import { requestOboToken } from '@/auth/token';
+import { beskrivTokenfeil, requestOboToken } from '@/auth/token';
 
 export default (router: Router) => {
     router.use(
@@ -12,7 +12,7 @@ export default (router: Router) => {
                 req.headers.authorization = `Bearer ${accessToken}`;
                 next();
             } catch (e) {
-                console.error(e);
+                console.error('Klarte ikke å hente token til API-et:', beskrivTokenfeil(e));
                 res.sendStatus(500);
             }
         },

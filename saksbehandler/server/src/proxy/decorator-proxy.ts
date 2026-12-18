@@ -2,7 +2,7 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 import { Router } from 'express';
 
 import { decoratorConfig } from '@/config';
-import { requestOboToken } from '@/auth/token';
+import { beskrivTokenfeil, requestOboToken } from '@/auth/token';
 
 export default (router: Router, mock = false) => {
     const config = decoratorConfig();
@@ -32,7 +32,7 @@ export default (router: Router, mock = false) => {
                     req.headers.authorization = `Bearer ${accessToken}`;
                     next();
                 } catch (e) {
-                    console.error(e);
+                    console.error('Klarte ikke å hente token til modiacontextholder:', beskrivTokenfeil(e));
                     res.sendStatus(500);
                 }
             },
