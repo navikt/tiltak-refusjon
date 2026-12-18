@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { buildCspHeader } from '@navikt/nav-dekoratoren-moduler/ssr';
 
 import routes from '@/routes';
+import { decoratorEnvProps } from '@/dekorator/decorator-env';
 
 const server = express();
 
@@ -23,7 +24,7 @@ const eksternCspMiddleware = (): Handler => {
                     'script-src': ["'self'", 'https://cdn.nav.no'],
                     'connect-src': ["'self'", reopsEventProxy],
                 },
-                { env: decoratorEnv }
+                decoratorEnvProps()
             );
         }
         res.setHeader('Content-Security-Policy', csp);
