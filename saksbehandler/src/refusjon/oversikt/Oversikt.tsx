@@ -24,7 +24,7 @@ const Oversikt: FunctionComponent = () => {
     }
 
     return (
-        <nav className={cls.className} aria-label="Main" role={'list'}>
+        <div className={cls.className}>
             <LenkePanel refusjoner={refusjonerPage.refusjoner} />
             <OversiktTabell
                 filter={filter}
@@ -33,7 +33,7 @@ const Oversikt: FunctionComponent = () => {
                 refusjoner={refusjonerPage.refusjoner}
             />
             <Paginering pageable={refusjonerPage} oppdaterFilter={oppdaterFilter} />
-        </nav>
+        </div>
     );
 };
 

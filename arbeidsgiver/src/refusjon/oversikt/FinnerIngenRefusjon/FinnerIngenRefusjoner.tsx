@@ -15,7 +15,7 @@ const FinnerIngenRefusjoner: FunctionComponent<Props> = (props) => {
 
     return (
         <div className={cls.className}>
-            <Heading size="small" role="heading" className={cls.element('tittel')}>
+            <Heading size="small" className={cls.element('tittel')}>
                 <InfoIkon className={cls.element('ikon')} width={48} />
                 Finner ingen refusjoner på organisasjonsnummer: {orgnr}
             </Heading>

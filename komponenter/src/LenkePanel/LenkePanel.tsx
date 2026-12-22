@@ -15,7 +15,6 @@ const LenkePanel: FunctionComponent<Props> = ({ refusjoner }) => {
         <LinkPanel
             className={cls.element('linkPanel')}
             border={false}
-            role="listitem"
             key={refusjon.id}
             onClick={(event) => {
                 event.preventDefault();
@@ -27,19 +26,11 @@ const LenkePanel: FunctionComponent<Props> = ({ refusjoner }) => {
             href={`/refusjon/${refusjon.id}`}
         >
             <LinkPanel.Title className={cls.element('linkpanel_title_row')}>
-                <BodyShort
-                    size="small"
-                    className={cls.element('title_row_column')}
-                    aria-labelledby={cls.element('deltaker')}
-                >
+                <BodyShort size="small" className={cls.element('title_row_column')}>
                     {refusjon.refusjonsgrunnlag.tilskuddsgrunnlag.deltakerFornavn}{' '}
                     {refusjon.refusjonsgrunnlag.tilskuddsgrunnlag.deltakerEtternavn}
                 </BodyShort>
-                <BodyShort
-                    size="small"
-                    className={cls.element('title_row_column')}
-                    aria-labelledby={cls.element('periode')}
-                >
+                <BodyShort size="small" className={cls.element('title_row_column')}>
                     {formaterPeriode(
                         refusjon.refusjonsgrunnlag.tilskuddsgrunnlag.tilskuddFom,
                         refusjon.refusjonsgrunnlag.tilskuddsgrunnlag.tilskuddTom,
@@ -55,11 +46,7 @@ const LenkePanel: FunctionComponent<Props> = ({ refusjoner }) => {
                         fratrekkRefunderbarBeløp={refusjon.refusjonsgrunnlag.fratrekkRefunderbarBeløp}
                     />
                 </div>
-                <BodyShort
-                    size="small"
-                    className={cls.element('title_row_column')}
-                    aria-labelledby={cls.element('frist-godkjenning')}
-                >
+                <BodyShort size="small" className={cls.element('title_row_column')}>
                     {formaterDato(refusjon.fristForGodkjenning)}
                 </BodyShort>
             </LinkPanel.Title>

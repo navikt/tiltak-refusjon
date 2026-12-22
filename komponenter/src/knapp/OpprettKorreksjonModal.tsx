@@ -1,7 +1,6 @@
 import React, { ChangeEvent, FunctionComponent, useState } from 'react';
 import BekreftelseModal from '~/BekreftelseModal';
-import VerticalSpacer from '~/VerticalSpacer';
-import { BodyShort, Box, Checkbox, CheckboxGroup, Select, Textarea } from '@navikt/ds-react';
+import { Box, Checkbox, CheckboxGroup, Select, Textarea } from '@navikt/ds-react';
 import { Korreksjonsgrunn } from '~/types/refusjon';
 import { korreksjonsgrunnTekst } from '~/types/messages';
 import styles from './OpprettKorreksjonModal.module.less';
@@ -41,9 +40,7 @@ const OpprettKorreksjonModal: FunctionComponent<{
 
     return (
         <BekreftelseModal isOpen={open} lukkModal={onClose} bekreft={bekreft} tittel={'Opprett korreksjonsutkast'}>
-            <BodyShort>Hvorfor skal det korrigeres?</BodyShort>
-            <VerticalSpacer rem={1} />
-            <CheckboxGroup legend="" value={grunner} onChange={(e) => setGrunner(e)}>
+            <CheckboxGroup legend="Hvorfor skal det korrigeres?" value={grunner} onChange={(e) => setGrunner(e)}>
                 {[
                     Korreksjonsgrunn.HENT_INNTEKTER_PÅ_NYTT,
                     Korreksjonsgrunn.HENT_INNTEKTER_TO_MÅNEDER_FREM,
