@@ -173,8 +173,8 @@ importers:
         specifier: ^4.2.3
         version: 4.2.3
       axios:
-        specifier: ^1.22.0
-        version: 1.22.0(debug@4.4.3)
+        specifier: ^1.23.0
+        version: 1.23.0(debug@4.4.3)
       compression:
         specifier: ^1.8.2
         version: 1.8.2
@@ -553,8 +553,8 @@ packages:
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==, tarball: https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz}
 
-  axios@1.22.0:
-    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==, tarball: https://registry.npmjs.org/axios/-/axios-1.22.0.tgz}
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==, tarball: https://registry.npmjs.org/axios/-/axios-1.23.0.tgz}
 
   bintrees@1.0.2:
     resolution: {integrity: sha512-VOMgTMwjAaUG580SXn3LacVgjurrbMme7ZZNYGSSV7mmtY6QQRh0Eg3pwIcntQ77DErK1L0NxkbetjcoXzVwKw==, tarball: https://registry.npmjs.org/bintrees/-/bintrees-1.0.2.tgz}
@@ -1232,7 +1232,7 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios@1.22.0(debug@4.4.3):
+  axios@1.23.0(debug@4.4.3):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3)
       form-data: 4.0.6
